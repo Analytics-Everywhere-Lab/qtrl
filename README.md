@@ -121,18 +121,21 @@ jupyter notebook quantum_viz.ipynb
 
 Evaluated over 200 test episodes across 4 benchmark configurations (makespan reduction vs. random baseline):
 
-| Configuration | Action Space $|A|$ | Baseline | DDQN | Rainbow DQN | VQR-DQN (Ours) |
+| Configuration | Action Space (\|A\|) | Baseline (Random) | DDQN | Rainbow DQN | VQR-DQN (Ours) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **3O-2T-2E** (3 officers, 2 tasks, 2 events) | $3^4$ | -0.5225 | -0.4539 (+13.1%) | -0.4189 (+19.8%) | **-0.3823 (+26.8%)** |
-| **4O-3T-2E** (4 officers, 3 tasks, 2 events) | $4^6$ | -0.3689 | -0.3132 (+15.1%) | -0.2957 (+19.8%) | **-0.2815 (+23.7%)** |
-| **4O-3T-3E** (4 officers, 3 tasks, 3 events) | $4^9$ | -0.3316 | -0.3032 (+8.6%)  | -0.3012 (+9.2%)  | **-0.2872 (+13.4%)** |
-| **5O-4T-4E** (5 officers, 4 tasks, 4 events) | $5^{16}$| -0.2488 | -0.2366 (+4.9%)  | -0.2309 (+7.2%)  | **-0.2236 (+10.1%)** |
+| **3O-2T-2E** (3 officers, 2 tasks, 2 events) | 3⁴ = 81 | -0.5225 | -0.4539 (+13.1%) | -0.4189 (+19.8%) | **-0.3823 (+26.8%)** |
+| **4O-3T-2E** (4 officers, 3 tasks, 2 events) | 4⁶ = 4,096 | -0.3689 | -0.3132 (+15.1%) | -0.2957 (+19.8%) | **-0.2815 (+23.7%)** |
+| **4O-3T-3E** (4 officers, 3 tasks, 3 events) | 4⁹ = 262,144 | -0.3316 | -0.3032 (+8.6%) | -0.3012 (+9.2%) | **-0.2872 (+13.4%)** |
+| **5O-4T-4E** (5 officers, 4 tasks, 4 events) | 5¹⁶ ≈ 1.53 × 10¹¹ | -0.2488 | -0.2366 (+4.9%) | -0.2309 (+7.2%) | **-0.2236 (+10.1%)** |
 
-### Topology Comparison (3O-2T-2E)
-- **Ring**: **-0.3823 (+26.8%)** *(Highest expressibility & entanglement reach)*
-- **All-to-All**: -0.4103 (+21.5%)
-- **Linear**: -0.4249 (+18.7%)
-- **Star**: -0.4514 (+13.6%)
+### Topology Comparison (3O-2T-2E, \|A\| = 3⁴)
+
+| Topology | Average Reward | Normalized Makespan Reduction | Characteristics |
+| :--- | :---: | :---: | :--- |
+| **Ring (Ours)** | **-0.3823** | **+26.8%** | Highest expressibility & global entanglement reach |
+| **All-to-All** | -0.4103 | +21.5% | High entanglement, higher gate overhead |
+| **Linear** | -0.4249 | +18.7% | Nearest-neighbor 1D entanglement chain |
+| **Star** | -0.4514 | +13.6% | Centralized hub-mediated entanglement |
 
 ---
 
